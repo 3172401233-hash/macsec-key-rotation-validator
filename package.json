@@ -1,0 +1,14 @@
+{
+  "name": "macsec-key-rotation-validator",
+  "version": "1.0.0",
+  "description": "模拟 MACsec 密钥轮换期间 SAK/AN 状态、replay window 与链路事件，计算每帧可用密钥与重放状态（所有帧均为模拟）",
+  "type": "module",
+  "engines": {
+    "node": ">=24.16.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "simulate": "node src/cli.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,25 @@
+{
+  "description": "双端轮换：K1(AN0) 与 K2(AN1) 短暂并存，对端先切 AN1，接收端后装 K2；随后 AN 重用（K3 复用 AN0）与链路迁移。",
+  "replayWindow": 4,
+  "secureChannel": { "sci": "00:1b:3f:aa:bb:cc:dd:ee/0001" },
+  "keyChain": [
+    { "keyId": "K1", "sak": "SAK-OLD", "an": 0, "installedAt": 0, "deletedAt": 30 },
+    { "keyId": "K2", "sak": "SAK-NEW", "an": 1, "installedAt": 15 },
+    { "keyId": "K3", "sak": "SAK-REUSED", "an": 0, "installedAt": 40 }
+  ],
+  "events": [
+    { "tick": 2, "type": "frame", "id": "F1", "an": 0, "pn": 1, "sakId": "K1" },
+    { "tick": 4, "type": "frame", "id": "F2", "an": 0, "pn": 2, "sakId": "K1" },
+    { "tick": 6, "type": "frame", "id": "F3", "an": 0, "pn": 2, "sakId": "K1" },
+    { "tick": 8, "type": "frame", "id": "F4", "an": 1, "pn": 1, "sakId": "K2" },
+    { "tick": 16, "type": "frame", "id": "F5", "an": 1, "pn": 1, "sakId": "K2" },
+    { "tick": 18, "type": "frame", "id": "F6", "an": 1, "pn": 9, "sakId": "K2" },
+    { "tick": 20, "type": "frame", "id": "F7", "an": 1, "pn": 4, "sakId": "K2" },
+    { "tick": 32, "type": "frame", "id": "F8", "an": 0, "pn": 3, "sakId": "K1" },
+    { "tick": 42, "type": "frame", "id": "F9", "an": 0, "pn": 3, "sakId": "K1" },
+    { "tick": 44, "type": "frame", "id": "F10", "an": 0, "pn": 1, "sakId": "K3" },
+    { "tick": 50, "type": "link-migrate", "toSci": "00:1b:3f:aa:bb:cc:dd:ee/0002" },
+    { "tick": 52, "type": "frame", "id": "F11", "sci": "00:1b:3f:aa:bb:cc:dd:ee/0001", "an": 0, "pn": 2, "sakId": "K3" },
+    { "tick": 54, "type": "frame", "id": "F12", "sci": "00:1b:3f:aa:bb:cc:dd:ee/0002", "an": 0, "pn": 2, "sakId": "K3" }
+  ]
+}
